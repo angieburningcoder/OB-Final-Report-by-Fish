@@ -165,6 +165,26 @@ svg text{font-family:"Noto Sans TC","Segoe UI",sans-serif}
 .legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px;font-size:13px;color:var(--mute)}
 .legend i{font:12px var(--px);font-style:normal;display:inline-grid;place-items:center;width:18px;height:18px;border-radius:4px;margin-right:6px}
 .lm{background:var(--p-l);color:var(--p-d)}.lp{background:var(--t-l);color:var(--t-d)}.lq{background:var(--y-l);color:var(--y-d)}
+.dt{margin-top:18px}
+.node{background:#fff;border:1.5px solid var(--line);border-radius:11px;padding:12px 14px;text-align:center;max-width:460px;margin:0 auto}
+.node.root{border-color:var(--t);border-width:2px}
+.node.q{background:var(--bar);border-style:dashed}
+.node .ey{display:block}.node b{display:block;font-size:15px;line-height:1.45}
+.stem{height:18px;width:0;border-left:2px dashed var(--edge);margin:0 auto}
+.split{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding-top:18px}
+.split:before{content:"";position:absolute;top:0;left:25%;right:25%;height:18px;border:2px dashed var(--edge);border-bottom:0;border-radius:8px 8px 0 0}
+.br2{display:flex;flex-direction:column;align-items:stretch}
+.edge{align-self:center;font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:5px;background:#fff;border:1.5px solid var(--line);white-space:nowrap}
+.edge.y{background:var(--t-l);border-color:var(--t);color:var(--t-d)}.edge.n{background:var(--p-l);border-color:var(--p);color:var(--p-d)}
+.leafs{text-align:left;border-radius:11px;border:1.5px solid var(--line);background:#fff;padding:12px 14px;height:100%}
+.leafs .ltag{font:11px var(--px);color:#fff;border-radius:4px;padding:2px 7px;margin-right:6px}
+.leafs h4{margin:6px 0 4px;font-size:15px}
+.leafs p{font-size:13.5px;margin:0 0 6px}
+.leafs .meta{display:flex;flex-wrap:wrap;gap:4px}
+.split .split{padding-top:18px}
+.iter{display:flex;gap:12px;align-items:flex-start;margin-top:16px;padding:12px 16px;border-radius:10px;background:var(--t-l);border:1.5px dashed var(--t);font-size:14px}
+.iter b{font:11px var(--px);color:#fff;background:var(--t-d);border-radius:4px;padding:3px 8px;flex:none;margin-top:2px}
+@media(max-width:760px){.split{grid-template-columns:minmax(0,1fr);padding-top:0;gap:18px}.split:before{display:none}}
 /* findings */
 .iv .card{border-top:5px solid var(--t)}.iv .wip{border-top-color:var(--y)}.iv .plan{border-top-color:var(--b)}
 .st{font:10.5px var(--px);padding:2px 8px;border-radius:4px;display:inline-block;margin-top:4px}
@@ -334,12 +354,45 @@ footer{text-align:center;font:11px var(--px);color:var(--mute);margin-top:40px;l
 
 <section id="s8">
 <div class="sh"><span class="num">09</span><h2>初步解法方向</h2></div>
-<p class="lead">依 Wayne 訪談整理，待 Yuri、Jeff 訪談驗證後再收斂成 business idea 與 SMART goal。</p>
+<p class="lead">依 Wayne 訪談整理出三個方向，再用決策樹依不同情境設計對應方案；待 Yuri、Jeff 訪談驗證後再收斂成 business idea 與 SMART goal。</p>
 <div class="grid g3">
 <div class="col"><div class="ey">ORGANIZATION · RQ1</div><h3>雙元組織設計</h3><p class="sm">創新團隊保留獨立資源，績效看用戶量、驗證週期等非營收指標；成熟產品維持共用資源與標準流程。</p></div>
 <div class="col g"><div class="ey">GROUP · RQ2</div><h3>跨部門整合機制</h3><p class="sm">T1 與 B2B 業務固定對接，讓業務熟悉產品、T1 掌握企業需求；設立共同 KPI 與正式協調者角色。</p></div>
 <div class="col i"><div class="ey">INDIVIDUAL · RQ3</div><h3>公平的績效設計</h3><p class="sm">只用團隊可控的成果評估，把導入時間、採用率等過程貢獻納入升遷依據。</p></div>
 </div>
+<div class="win dt"><div class="tb"><span class="dots"><i></i><i></i><i></i><i></i></span>SOLUTION_DECISION_TREE · V2<span class="ctl"><span>—</span><span>□</span><span>×</span></span></div>
+<div class="bd">
+<h3 style="margin-bottom:2px">決策樹一｜創新成果要怎麼落地？（組織＋群體層）</h3>
+<p class="sm mute" style="margin-bottom:14px">依產品變現路徑與合作部門的狀況，選擇不同的組織設計與協作機制。</p>
+<div class="node root"><span class="ey">START</span><b>T1 的新產品，主要靠哪條路變現？</b></div>
+<div class="stem"></div>
+<div class="split">
+ <div class="br2"><span class="edge">賣給企業（B2B／B2G）</span><div class="stem"></div>
+  <div class="node q"><span class="ey">IF</span><b>B2B 業務有把 T1 產品排進銷售優先嗎？</b></div><div class="stem"></div>
+  <div class="split">
+   <div class="br2"><span class="edge y">有</span><div class="stem"></div><div class="leafs" style="border-top:4px solid var(--t)"><span class="ltag" style="background:var(--t)">A</span><h4>共同 KPI＋定期對接</h4><p>維持現行架構；T1 與業務共享產品營收指標，每月 demo 新功能、回收客戶需求。</p><div class="meta"><span class='tag'>RQ2</span><span class='tag'>驗證：Yuri</span></div></div></div>
+   <div class="br2"><span class="edge n">沒有</span><div class="stem"></div><div class="leafs" style="border-top:4px solid var(--v)"><span class="ltag" style="background:var(--v)">B</span><h4>T1 × B2B 整合成同一單位</h4><p>把創新團隊與企業業務框在一起，或指派專屬 BD，讓賣產品的人和做產品的人目標一致。</p><div class="meta"><span class='tag'>RQ1</span><span class='tag'>RQ2</span><span class='tag'>驗證：Yuri、Jeff</span></div></div></div>
+  </div>
+ </div>
+ <div class="br2"><span class="edge">先整合進 Whoscall App（B2C 帶量）</span><div class="stem"></div>
+  <div class="node q"><span class="ey">IF</span><b>T2 能為創新保留固定的開發容量嗎？</b></div><div class="stem"></div>
+  <div class="split">
+   <div class="br2"><span class="edge y">能</span><div class="stem"></div><div class="leafs" style="border-top:4px solid var(--t)"><span class="ltag" style="background:var(--t)">C</span><h4>保留容量給創新整合</h4><p>T2 每個 sprint 預留固定比例人力給 T1 整合需求，排序規則事先公開，減少逐案協調。</p><div class="meta"><span class='tag'>RQ1</span><span class='tag'>驗證：Jeff</span></div></div></div>
+   <div class="br2"><span class="edge n">不能</span><div class="stem"></div><div class="leafs" style="border-top:4px solid var(--p)"><span class="ltag" style="background:var(--p)">D</span><h4>獨立入口先驗證，再回頭整合</h4><p>先以獨立產品或入口上線驗證需求，拿到數據再談整合，避免卡在既有 App 的排程。</p><div class="meta"><span class='tag'>RQ1</span><span class='tag'>驗證：Jeff</span></div></div></div>
+  </div>
+ </div>
+</div>
+
+<h3 style="margin:30px 0 2px">決策樹二｜怎麼評估創新團隊？（個人層）</h3>
+<p class="sm mute" style="margin-bottom:14px">對應 RQ3：讓績效與團隊能控制的範圍對齊，避免「戰功在別人手上」。</p>
+<div class="node root"><span class="ey">START</span><b>團隊的績效，是否取決於其他部門的執行？</b></div>
+<div class="stem"></div>
+<div class="split">
+ <div class="br2"><span class="edge n">是</span><div class="stem"></div><div class="leafs" style="border-top:4px solid var(--p)"><span class="ltag" style="background:var(--p)">E</span><h4>雙軌績效</h4><p>可控指標（交付時間、採用率、驗證週期）為主，共享指標（營收）為輔；升遷看可控成果。</p><div class="meta"><span class='tag'>RQ3</span><span class='tag'>驗證：Jeff</span></div></div></div>
+ <div class="br2"><span class="edge y">否</span><div class="stem"></div><div class="leafs" style="border-top:4px solid var(--t)"><span class="ltag" style="background:var(--t)">F</span><h4>維持現行，追蹤士氣</h4><p>沿用既有 KPI，但定期做投入度與留任追蹤，提早發現熱情被消磨的訊號。</p><div class="meta"><span class='tag'>RQ3</span><span class='tag'>驗證：Yuri</span></div></div></div>
+</div>
+<div class="iter"><b>ITERATE</b><span>這是依 Wayne 訪談設計的 V2 決策樹，分支條件都還是假設。Yuri（12/14）訪談後更新 B2B 分支，Jeff 訪談後更新 T2 與績效分支，持續迭代優化，最後收斂成 ⑤ 的 business idea 與 SMART goal。</span></div>
+</div></div>
 </section>
 
 <footer>GROUP 1 · MAY · 狐狸 · 美樂蒂 · 筱于 — 資料來源：組內 Notion、Wayne 訪談逐字稿 — UPDATED 2026/12/03</footer>
