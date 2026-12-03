@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gogolook OB 期末進度</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Silkscreen&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 組內分工＋給老師的進度頁，沿用科管期末那份「方格紙＋視窗外框＋像素標籤」語言
+   IDEA: 一台淺色 Y2K 桌面：每段內容都是一個視窗，標題列有方形色點與 — □ ×
+   PICTURE: 首屏是 WHOSCALL_OB.EXE 視窗與多色像素大字；內文是時間條、邏輯樹、心智圖、故事板
+   COLOUR and TYPE: Whoscall 薄荷綠為主，Gogolook 霧藍、藕紫、蜜桃粉、奶油黃為輔，全部低飽和；Noto Sans TC＋Silkscreen
+   LAYOUT: 兩列導覽（GO TO／FIND ME），編號章節，卡片上緣色條區分成員 */
+:root{color-scheme:light;
+--bg:#F7FAF9;--grid:#E6EFED;--card:#fff;--ink:#2F3A3F;--mute:#7C898B;--line:#DCE7E4;--bar:#F0F6F4;--edge:#CFE0DC;--shadow:#E2EEEB;
+--t:#86C3B6;--t-d:#4C8C7F;--t-l:#E6F3EF;
+--b:#9DB0CF;--b-d:#5E749B;--b-l:#ECF1F8;
+--v:#B9A8D4;--v-d:#8670A6;--v-l:#F3EFF9;
+--p:#DEA8B6;--p-d:#AF6A80;--p-l:#FAEEF1;
+--y:#E4C88E;--y-d:#A6853E;--y-l:#FAF4E3;
+--px:"Silkscreen",monospace}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;font:15px/1.7 "Noto Sans TC","Segoe UI",system-ui,sans-serif;color:var(--ink);overflow-x:clip;
+background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px}
+a{color:inherit}.wrap{max-width:1100px;margin:0 auto;padding:0 20px 60px}
+p{margin:.3em 0 .7em}.mute{color:var(--mute)}.sm{font-size:13.5px}
+/* nav */
+nav.top{position:sticky;top:0;z-index:20;background:rgba(247,250,249,.93);backdrop-filter:blur(10px);border-bottom:2px solid var(--t-l)}
+nav .row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:6px 0}
+nav .lb{font:11px var(--px);color:var(--t-d);width:62px;flex:none}
+nav .row a{text-decoration:none;font-size:13px;padding:5px 11px;border:1px solid var(--line);border-radius:7px;background:#fff;min-height:34px;display:flex;align-items:center;gap:6px}
+nav .row a:hover,nav .row a:focus-visible{border-color:var(--t);outline:none}
+nav .row a.m{color:#fff;border:0;font-weight:700}
+.ltr{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:5px;background:rgba(255,255,255,.35);font:10px var(--px)}
+.cM{background:var(--p)!important}.cF{background:var(--y)!important}.cL{background:var(--v)!important}.cY{background:var(--t)!important}
+/* window */
+.win{background:var(--card);border:1.5px solid var(--edge);border-radius:12px;box-shadow:0 6px 0 var(--shadow);overflow:hidden;margin:14px 0}
+.win .tb{display:flex;align-items:center;gap:10px;background:var(--bar);border-bottom:1.5px solid var(--edge);padding:7px 14px;font:11px var(--px);color:var(--mute);letter-spacing:.5px}
+.dots{display:flex;gap:4px}.dots i{width:10px;height:10px;border-radius:2px}
+.dots i:nth-child(1){background:var(--t)}.dots i:nth-child(2){background:var(--v)}.dots i:nth-child(3){background:var(--p)}.dots i:nth-child(4){background:var(--y)}
+.win .tb .ctl{margin-left:auto;display:flex;gap:14px;font:13px "Segoe UI",sans-serif;color:var(--mute)}
+.win .bd{padding:22px 24px}
+/* hero */
+.hero{display:grid;grid-template-columns:52px minmax(0,1fr);gap:22px}
+.tools{display:flex;flex-direction:column;gap:10px}
+.tools span{width:44px;height:44px;border:1.5px solid var(--line);border-radius:9px;display:grid;place-items:center;color:var(--t-d);background:#fff}
+.tools span:nth-child(2){color:var(--v-d)}.tools span:nth-child(3){color:var(--p-d)}.tools span:nth-child(4){color:var(--y-d)}
+.kicker{font:12px var(--px);color:var(--t-d);letter-spacing:1px}
+.big{font:clamp(32px,6.4vw,62px)/1 var(--px);letter-spacing:4px;margin:6px 0 10px;display:flex;flex-wrap:wrap}
+.big span:nth-child(5n+1){color:var(--t)}.big span:nth-child(5n+2){color:var(--v)}.big span:nth-child(5n+3){color:var(--p)}.big span:nth-child(5n+4){color:var(--y)}.big span:nth-child(5n+5){color:var(--b)}
+h1{font-size:clamp(22px,3vw,30px);line-height:1.3;margin:4px 0;text-wrap:balance}
+.sub{color:var(--t-d);font-weight:500;margin:0 0 14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:13px;padding:4px 11px;border-radius:7px;background:var(--t-l);color:var(--t-d);white-space:nowrap}
+.chip.v{background:var(--v-l);color:var(--v-d)}.chip.p{background:var(--p-l);color:var(--p-d)}.chip.y{background:var(--y-l);color:var(--y-d)}.chip.b{background:var(--b-l);color:var(--b-d)}
+@media(max-width:600px){.hero{grid-template-columns:minmax(0,1fr)}.tools{flex-direction:row}.win .bd{padding:18px 16px}}
+/* section */
+section{padding:34px 0 10px}
+.sh{display:flex;align-items:center;gap:12px;margin-bottom:2px}
+.num{font:12px var(--px);color:#fff;background:var(--t);padding:4px 9px;border-radius:5px}
+h2{font-size:clamp(21px,2.6vw,26px);margin:0;line-height:1.3}
+h3{font-size:16px;margin:0 0 4px;line-height:1.4}
+.lead{color:var(--mute);margin:4px 0 12px}
+.grid{display:grid;gap:14px}.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}.g3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}.g4{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:11px;padding:16px 18px}
+.ey{font:10.5px var(--px);color:var(--t-d);letter-spacing:.5px}
+.tag{display:inline-flex;align-items:center;font-size:12px;padding:1px 8px;border-radius:5px;margin:4px 4px 0 0;white-space:nowrap;background:var(--bar);color:var(--mute)}
+/* progress board */
+.board .card{border-top:5px solid var(--t)}.board .doing{border-top-color:var(--y)}.board .todo{border-top-color:var(--v)}
+.board ul{list-style:none;margin:6px 0 0;padding:0}
+.board li{display:flex;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.board li:last-child{border-bottom:0}
+.board li i{flex:none;width:18px;height:18px;border-radius:4px;margin-top:3px;border:1.5px solid var(--edge);display:grid;place-items:center;font:10px var(--px);font-style:normal;color:#fff}
+.board .card:first-child li i{background:var(--t);border-color:var(--t)}.board .doing li i{background:var(--y-l)}
+.board li small{display:block;color:var(--mute);font-size:12.5px}
+.cnt{float:right;font:12px var(--px);color:var(--mute)}
+/* timeline */
+.tl{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));position:relative;margin-top:8px}
+.tl:before{content:"";position:absolute;left:4%;right:4%;top:15px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--t) 0 42%,var(--line) 42%)}
+.ev{position:relative;padding:34px 8px 0;font-size:13.5px;text-align:center}
+.ev:before{content:"";position:absolute;top:6px;left:50%;margin-left:-11px;width:22px;height:22px;border-radius:6px;background:#fff;border:2px solid var(--edge)}
+.ev.ok:before{background:var(--t);border-color:var(--t)}
+.ev.now:before{background:var(--p);border-color:var(--p);box-shadow:0 0 0 5px var(--p-l)}
+.ev b{display:block;font:15px var(--px);color:var(--ink)}
+.ev .tag.c{background:var(--p-l);color:var(--p-d)}.ev .tag.g{background:var(--t-l);color:var(--t-d)}
+@media(max-width:820px){.tl{grid-template-columns:minmax(0,1fr)}.tl:before{left:10px;right:auto;top:0;bottom:0;width:4px;height:auto;background:var(--line)}.ev{text-align:left;padding:0 0 14px 38px}.ev:before{left:0;margin-left:0;top:2px}}
+/* timebar */
+.timebar{display:flex;height:62px;border-radius:10px;overflow:hidden;border:1.5px solid var(--line);margin-top:14px}
+.timebar div{display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-size:12px;border-right:2px solid #fff;overflow:hidden;white-space:nowrap;text-align:center;line-height:1.3;font-weight:700}
+.timebar div:last-child{border-right:0}
+.timebar .X{background:#D9E3E1}
+.mix{background:linear-gradient(90deg,var(--v) 50%,var(--t) 50%)!important}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;color:var(--mute);font-weight:500}td.n{white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+.who{display:inline-block;padding:1px 9px;border-radius:5px;font-size:12.5px;font-weight:700;color:#fff;white-space:nowrap;margin:1px 0}
+/* people */
+.person{border-top:6px solid var(--t)}
+.person .hd{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.av{width:38px;height:38px;border-radius:9px;display:grid;place-items:center;font:13px var(--px);color:#fff;flex:none}
+.person ul{padding-left:1.1em;margin:.3em 0 .6em;font-size:14px}.person li{margin:.15em 0}
+.person .ey{display:block;margin-top:6px}
+/* tree */
+.root{border:1.5px solid var(--t);border-radius:12px;background:#fff;text-align:center;padding:16px}
+.root .pill{display:inline-block;font:10.5px var(--px);background:var(--t);color:#fff;padding:2px 9px;border-radius:4px}
+.root b{display:block;font-size:19px;margin-top:6px}
+.branch{display:flex;justify-content:center;height:22px}.branch i{border-left:2px dashed var(--edge)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:820px){.cols{grid-template-columns:minmax(0,1fr)}}
+.col{background:#fff;border:1.5px solid var(--line);border-top:5px solid var(--t);border-radius:11px;padding:14px}
+.col.g{border-top-color:var(--v)}.col.i{border-top-color:var(--p)}
+.col.g .ey{color:var(--v-d)}.col.i .ey{color:var(--p-d)}
+.leaf{background:var(--bar);border-radius:9px;padding:10px 12px;margin-top:9px;font-size:13.5px}
+.leaf b{display:block;font:10px var(--px);color:var(--mute);letter-spacing:.5px;margin-bottom:2px}
+/* mindmap */
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:9px;overflow:hidden;margin:4px 0 14px;background:#fff}
+.seg button{font:inherit;font-size:14px;border:0;background:#fff;color:var(--ink);padding:9px 16px;min-height:44px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--t);color:#fff;font-weight:700}
+.seg button:focus-visible{outline:3px solid var(--t-d);outline-offset:-3px}
+.mmwrap{overflow-x:auto}.mmwrap svg{display:block;width:100%;min-width:720px;height:auto}
+svg text{font-family:"Noto Sans TC","Segoe UI",sans-serif}
+/* storyboard */
+.sb{display:grid;grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr);gap:10px;align-items:center}
+.act{border-radius:14px;border:1.5px solid;padding:14px 14px 16px;height:100%}
+.act.a{background:var(--t-l);border-color:var(--t)}.act.b{background:var(--p-l);border-color:var(--p)}
+.act>header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.act>header h3{font-size:18px;font-weight:900;margin:0}
+.act.a>header h3{color:var(--t-d)}.act.b>header h3{color:var(--p-d)}
+.badge{font:11px var(--px);padding:4px 10px;border-radius:5px;color:#fff;white-space:nowrap}
+.frames{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.fr{display:flex;flex-direction:column}
+.fr h4{margin:0;font-size:12px;line-height:1.3;color:var(--mute);font-weight:500}
+.fr h4 .k{font:11px var(--px);color:#fff;background:var(--t);border-radius:4px;padding:1px 6px;margin-right:5px}
+.act.b .fr h4 .k{background:var(--p)}
+.fr h4 b{display:block;font-size:15.5px;font-weight:900;color:var(--ink);margin-top:3px}
+.fr svg{width:100%;height:auto;display:block;margin:4px 0}
+.cap{flex:1;border-radius:10px;border:1.5px solid var(--line);background:#fff;padding:10px 8px 12px;text-align:center;font-size:13.5px;font-weight:700;line-height:1.4;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
+.act.b .cap{border-color:#EBCBD4}
+.rqt{align-self:center;font:10.5px var(--px);padding:3px 10px;border-radius:5px;color:#fff;white-space:nowrap}
+.arrow{width:34px;height:34px;border-radius:8px;background:var(--p);color:#fff;display:grid;place-items:center;font:14px var(--px)}
+@media(max-width:1000px){.sb{grid-template-columns:minmax(0,1fr)}.arrow{justify-self:center;transform:rotate(90deg)}}
+@media(max-width:560px){.frames{grid-template-columns:minmax(0,1fr)}.fr svg{max-width:280px;margin-inline:auto}}
+/* findings */
+.iv .card{border-top:5px solid var(--t)}.iv .wip{border-top-color:var(--y)}.iv .plan{border-top-color:var(--b)}
+.st{font:10.5px var(--px);padding:2px 8px;border-radius:4px;display:inline-block;margin-top:4px}
+.fd{display:flex;gap:12px;align-items:flex-start}
+.fd .ic{width:36px;height:36px;border-radius:9px;display:grid;place-items:center;flex:none;font:12px var(--px)}
+.quote{border:1.5px dashed var(--p);background:var(--p-l);border-radius:11px;padding:16px 20px;display:flex;gap:18px;align-items:center;margin-top:14px}
+.quote .k{font:clamp(26px,4vw,36px) var(--px);color:var(--p-d);flex:none}
+.quote.t{border-color:var(--t);background:var(--t-l)}.quote.t .k{color:var(--t-d)}
+.quote p{margin:0;font-size:16.5px;font-weight:500}.quote small{color:var(--mute)}
+.note{margin-top:14px;padding:12px 16px;border-radius:10px;background:var(--y-l);border:1.5px dashed var(--y);font-size:14px}
+.note b{font:11px var(--px);color:var(--y-d);margin-right:6px}
+@media(max-width:600px){.quote{flex-direction:column;align-items:flex-start}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mute);font-size:12px;white-space:normal}.stack td:empty{display:none}}
+footer{text-align:center;font:11px var(--px);color:var(--mute);margin-top:40px;letter-spacing:.5px}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<nav class="top" aria-label="段落導覽"><div class="wrap" style="padding-bottom:0">
+<div class="row"><span class="lb">GO TO</span><a href="#s1">進度與時程</a><a href="#s2">架構與分工</a><a href="#s3">老師要求</a><a href="#s4">邏輯樹</a><a href="#s5">OB 心智圖</a><a href="#s6">員工旅程</a><a href="#s7">訪談發現</a><a href="#s8">解法方向</a></div>
+<div class="row"><span class="lb">FIND ME</span><a class="m cM" href="#team"><span class="ltr">M</span>May · ① 公司介紹</a><a class="m cF" href="#team"><span class="ltr">F</span>狐狸 · ① 產業挑戰</a><a class="m cL" href="#team"><span class="ltr">L</span>美樂蒂 · ②③④ RQ1–2</a><a class="m cY" href="#team"><span class="ltr">Y</span>筱于 · ④⑤⑥ RQ3＋策略</a></div>
+</div></nav>
+
+<div class="wrap">
+
+<div class="win" style="margin-top:22px">
+<div class="tb"><span class="dots"><i></i><i></i><i></i><i></i></span>WHOSCALL_OB_FINAL.EXE<span class="ctl"><span>—</span><span>□</span><span>×</span></span></div>
+<div class="bd hero">
+<div class="tools" aria-hidden="true">
+<span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></svg></span>
+<span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></span>
+<span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg></span>
+<span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg></span>
+</div>
+<div>
+<div class="kicker">ORGANIZATIONAL BEHAVIOR · FINAL PROJECT · GROUP 1 · 4 PEOPLE</div>
+<div class="big" aria-label="Gogolook"><span>G</span><span>O</span><span>G</span><span>O</span><span>L</span><span>O</span><span>O</span><span>K</span></div>
+<h1>從防詐 App 到 TrustTech：Gogolook 轉型的內部代價</h1>
+<p class="sub">用 OB 的組織／群體／個人三層，診斷 Whoscall 從 B2C 走向 B2B 時，跨部門協作卡在哪、要怎麼解</p>
+<div class="chips"><span class="chip">企業：Gogolook</span><span class="chip v">產品：Whoscall</span><span class="chip p">受訪者：3 位（已完成 1）</span><span class="chip y">12/17 報告 30 分鐘</span><span class="chip b">進度更新：12/3</span></div>
+</div>
+</div>
+</div>
+
+<section id="s1">
+<div class="sh"><span class="num">01</span><h2>進度總覽與時程</h2></div>
+<p class="lead">前兩份 OB 作業都已完成；期末專題已完成 1／3 訪談並做出初步分析，接下來補齊另外兩位受訪者再定稿。</p>
+<div class="grid g3 board">
+<div class="card"><span class="cnt">6</span><div class="ey">DONE · 已完成</div><ul>
+<li><i>✓</i><span>OB Paper 1、Paper 2 報告</span></li>
+<li><i>✓</i><span>11/26 美越台商報告<small>美國：狐狸；越南：May</small></span></li>
+<li><i>✓</i><span>11/5 期末 proposal<small>題目、主問題、OB 三層框架</small></span></li>
+<li><i>✓</i><span>期末架構與分工定案<small>上台順序、工作卡、老師要求對照</small></span></li>
+<li><i>✓</i><span>Yuri、Wayne 訪綱<small>五段式，對應簡報 checkpoints</small></span></li>
+<li><i>✓</i><span>11/29 Wayne 訪談＋逐字稿＋初步分析<small>6 項發現，已對應 RQ1–RQ3</small></span></li>
+</ul></div>
+<div class="card doing"><span class="cnt">3</span><div class="ey" style="color:var(--y-d)">DOING · 進行中</div><ul>
+<li><i></i><span>Yuri（B2B PO Manager）訪談<small>12/14 訪談，訪綱已完成</small></span></li>
+<li><i></i><span>Jeff（決策者）訪談<small>時間待確定</small></span></li>
+<li><i></i><span>Canva 期末簡報共編<small>各段依分工製作</small></span></li>
+</ul></div>
+<div class="card todo"><span class="cnt">4</span><div class="ey" style="color:var(--v-d)">TO DO · 待辦</div><ul>
+<li><i></i><span>三位受訪者交叉驗證 RQ1–RQ3<small>訪談前假設 → 確認或替換</small></span></li>
+<li><i></i><span>Business idea＋SMART goal<small>筱于</small></span></li>
+<li><i></i><span>結論總表、統一視覺、合併簡報<small>12/11 前</small></span></li>
+<li><i></i><span>Q&A 預想題與彩排</span></li>
+</ul></div>
+</div>
+<div class="win" style="margin-top:16px">
+<div class="tb"><span class="dots"><i></i><i></i><i></i><i></i></span>SCHEDULE.CAL<span class="ctl"><span>—</span><span>□</span><span>×</span></span></div>
+<div class="bd">
+<div class="tl">
+<div class="ev ok"><b>11/05</b>期末 proposal<br><span class="tag c">課程</span></div>
+<div class="ev ok"><b>11/26</b>美越台商報告<br><span class="tag c">課程</span></div>
+<div class="ev ok"><b>11/29</b>Wayne 訪談完成<br><span class="tag g">組內</span></div>
+<div class="ev now"><b>12/03</b>期末進度分享（本頁）<br><span class="tag c">課程</span></div>
+<div class="ev"><b>12/09</b>週三 12:00 組內完成簡報<br><span class="tag g">組內</span></div>
+<div class="ev"><b>12/11</b>週五 22:00 筱于整合完簡報<br><span class="tag g">組內</span></div>
+<div class="ev"><b>12/14</b>Yuri 訪談，補進 RQ 證據<br><span class="tag g">組內</span></div>
+<div class="ev"><b>12/17</b>期末報告 30 分鐘<br><span class="tag c">課程</span></div>
+</div>
+<p class="sm mute" style="margin:6px 0 0">粉色標籤是課程死線，綠色是組內進度；方塊填色代表已完成，粉框是今天。Jeff 訪談時間待確定。</p>
+</div></div>
+</section>
+
+<section id="s2">
+<div class="sh"><span class="num">02</span><h2>30 分鐘簡報架構與分工</h2></div>
+<p class="lead">六個段落，合計 29:30，保留 30 秒緩衝。RQ1–3 統一走「訪談發現 → 根因與理論 → 解法」。</p>
+<div class="timebar" aria-label="時間分配">
+<div class="cM" style="flex:1.75">① May<br>1:45</div>
+<div class="cF" style="flex:1.75">① 狐狸<br>1:45</div>
+<div class="cL" style="flex:2.5">② 框架<br>2:30</div>
+<div class="cL" style="flex:7">③ RQ1 組織層<br>7:00</div>
+<div class="cL" style="flex:4.5">④ RQ2 群體<br>4:30</div>
+<div class="cY" style="flex:4.5">④ RQ3 個人<br>4:30</div>
+<div class="cY" style="flex:5.5">⑤ Idea＋Goal<br>5:30</div>
+<div class="cY" style="flex:2">⑥ 結論<br>2:00</div>
+<div class="X" style="flex:.5"></div>
+</div>
+<p class="sm mute" style="margin:6px 0 14px">① 的 3:30 由 May 與狐狸自行協調，這裡先以平分示意。</p>
+<div class="card" style="padding:6px 12px">
+<table class="stack"><thead><tr><th>段落</th><th>負責</th><th>內容</th><th>時間</th><th>頁數</th></tr></thead><tbody id="ro"></tbody></table>
+</div>
+<div class="grid g4" id="team" style="margin-top:16px"></div>
+<div class="note"><b>NOTE</b>④ RQ2＋RQ3 合計 9:00／8–9 頁，由美樂蒂與筱于協調頁數；兩人互換訪綱（二）至（四）段的證據，最後由筱于整合結論總表、統一視覺、合併全組簡報。</div>
+</section>
+
+<section id="s3">
+<div class="sh"><span class="num">03</span><h2>老師要求 → 放在哪段</h2></div>
+<p class="lead">每一項規格都有對應段落與目前狀態。</p>
+<div class="card" style="padding:6px 12px"><table class="stack"><thead><tr><th>規格要求</th><th>放在哪段</th><th>目前狀態</th></tr></thead><tbody id="ck"></tbody></table></div>
+</section>
+
+<section id="s4">
+<div class="sh"><span class="num">04</span><h2>報告邏輯樹</h2></div>
+<p class="lead">一個主問題拆成三層 RQ。訪談前的假設不當結論；訪完不成立就換成訪談中浮現的新問題，負責人不變。</p>
+<div class="root"><span class="pill">MAIN QUESTION</span><b>Gogolook 從 B2C 走向 B2B，跨部門協作卡在哪裡？要怎麼解？</b></div>
+<div class="branch"><i></i></div>
+<div class="cols" id="tree"></div>
+</section>
+
+<section id="s5">
+<div class="sh"><span class="num">05</span><h2>OB 三層心智圖</h2></div>
+<p class="lead">切換看看 Wayne 訪談之後，哪些假設被證實、哪些理論需要換。</p>
+<div class="seg" role="group" aria-label="切換假設版本"><button type="button" id="b-pre" aria-pressed="false">訪談前假設</button><button type="button" id="b-post" aria-pressed="true">訪談後更新</button></div>
+<div class="win" style="margin-top:0"><div class="tb"><span class="dots"><i></i><i></i><i></i><i></i></span>OB_MINDMAP.MAP<span class="ctl"><span>—</span><span>□</span><span>×</span></span></div>
+<div class="bd mmwrap" id="mm"></div></div>
+</section>
+
+<section id="s6">
+<div class="sh"><span class="num">06</span><h2>員工旅程：Wayne 從 Whoscall 到 T1</h2></div>
+<p class="lead">把 Wayne 的職涯畫成六格故事板：前半段組織一調整，創新就跑起來；後半段卡在跨部門協作，最後連到個人的動機與留任。</p>
+<div class="win" style="margin-top:0"><div class="tb"><span class="dots"><i></i><i></i><i></i><i></i></span>EMPLOYEE_JOURNEY<span class="ctl"><span>—</span><span>□</span><span>×</span></span></div>
+<div class="bd"><div class="sb" id="sb"></div></div></div>
+</section>
+
+<section id="s7">
+<div class="sh"><span class="num">07</span><h2>訪談進度與發現</h2></div>
+<p class="lead">三位受訪者對應三個視角：創新團隊、B2B、決策者。</p>
+<div class="grid g3 iv">
+<div class="card"><div class="ey">INNOVATION · T1</div><h3>Wayne｜ex-Whoscall Senior PM</h3><p class="sm mute">Whoscall → Day 1 → T1 的創新 PM</p><span class="st" style="background:var(--t);color:#fff">DONE</span> <span class="sm">11/29 訪談完成 · 主問筱于 · 紀錄美樂蒂</span></div>
+<div class="card wip"><div class="ey" style="color:var(--y-d)">B2B · WATCHMEN</div><h3>Yuri｜B2B PO Manager</h3><p class="sm mute">企業接案如何轉成產品決策</p><span class="st" style="background:var(--y);color:#fff">DOING</span> <span class="sm">12/14 訪談 · 主問筱于</span></div>
+<div class="card plan"><div class="ey" style="color:var(--b-d)">DECISION MAKER · T2</div><h3>Jeff｜決策者</h3><p class="sm mute">T2 產品主管視角，驗證整合排序的另一面</p><span class="st" style="background:var(--b);color:#fff">NEXT</span> <span class="sm">時間待確定 · 主問筱于</span></div>
+</div>
+<h3 style="margin:22px 0 10px">Wayne 訪談的 6 個關鍵發現</h3>
+<div class="grid g3" id="fd"></div>
+<div class="quote"><span class="k">"</span><p>我們做完一個產品，但不能被稱為成功，因為成功與否有點取決於別人的手上。<br><small>Wayne，約 35:00–36:24 · 對應 RQ3</small></p></div>
+<div class="quote t"><span class="k">"</span><p>整合需要有人妥協，但不整合也是有人妥協嘛。<br><small>Wayne · 對應 RQ1 組織調整兩難</small></p></div>
+<div class="note"><b>LIMIT</b>目前只有創新團隊單方說法。Yuri（B2B）與 Jeff（T2／決策者）的訪談就是要驗證各部門怎麼看目標衝突與績效依賴；正式引用前會對照原始錄音確認引語與專有名詞。</div>
+</section>
+
+<section id="s8">
+<div class="sh"><span class="num">08</span><h2>初步解法方向</h2></div>
+<p class="lead">依 Wayne 訪談整理，待 Yuri、Jeff 訪談驗證後再收斂成 business idea 與 SMART goal。</p>
+<div class="grid g3">
+<div class="col"><div class="ey">ORGANIZATION · RQ1</div><h3>雙元組織設計</h3><p class="sm">創新團隊保留獨立資源，績效看用戶量、驗證週期等非營收指標；成熟產品維持共用資源與標準流程。</p></div>
+<div class="col g"><div class="ey">GROUP · RQ2</div><h3>跨部門整合機制</h3><p class="sm">T1 與 B2B 業務固定對接，讓業務熟悉產品、T1 掌握企業需求；設立共同 KPI 與正式協調者角色。</p></div>
+<div class="col i"><div class="ey">INDIVIDUAL · RQ3</div><h3>公平的績效設計</h3><p class="sm">只用團隊可控的成果評估，把導入時間、採用率等過程貢獻納入升遷依據。</p></div>
+</div>
+</section>
+
+<footer>GROUP 1 · MAY · 狐狸 · 美樂蒂 · 筱于 — 資料來源：組內 Notion、Wayne 訪談逐字稿 — UPDATED 2026/12/03</footer>
+</div>
+
+<script>
+{
+const W={may:['May','cM','M'],fox:['狐狸','cF','F'],mel:['美樂蒂','cL','L'],yu:['筱于','cY','Y']};
+const tag=k=>`<span class="who ${W[k][1]}">${W[k][0]}</span>`;
+
+const RO=[["① 開場、公司介紹、產業挑戰",["may","fox"],"題目與議程 → Gogolook 簡介、產品線、2025 營運成果 → 免費防詐服務的競爭時間線 → 為何走向 TrustTech 與 B2B","3:30","4"],
+["② 分析框架、研究方法、受訪者",["mel"],"OB 三層框架 → 訪談方法 → 三位受訪者的選擇理由與對照方式","2:30","3"],
+["③ RQ1 組織層",["mel"],"KPI 與目標差異、資源排序 → 訪談證據 → 目標衝突、組織設計 → 解法","7:00","6–7"],
+["④ RQ2 群體層＋RQ3 個人層",["mel","yu"],"RQ2 跨部門認知與任務相依 4:30＋RQ3 認同與士氣 4:30","9:00","8–9"],
+["⑤ Business idea＋Intended goal",["yu"],"整合 RQ1–3 → 商業構想 → 執行方式與預期效益 → SMART 目標","5:30","5"],
+["⑥ 結論總表＋收尾",["yu"],"三層整合：發現、根因、解法、預期成果 → 回答主問題","2:00","2"]];
+document.getElementById('ro').innerHTML=RO.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1].map(tag).join(' ')}</td><td>${r[2]}</td><td class="n">${r[3]}</td><td class="n">${r[4]}</td></tr>`).join('');
+
+const PC={may:'var(--p)',fox:'var(--y)',mel:'var(--v)',yu:'var(--t)'};
+const PP=[["may","① 開場＋公司介紹","與狐狸共用 3:30／4 頁",["題目、組員、議程","Gogolook 簡介、產品線、2025 營運成果","B2C 走向 B2B 的轉型背景"],["營收結構、成長數據與資料來源","官網、Logo 素材、參考文獻格式"]],
+["fox","① 產業挑戰＋轉型動機","與 May 共用 3:30",["手機系統、電信業者、政府推出免費防詐服務的時間線","外部競爭壓力 → 為何走向 TrustTech 與 B2B","銜接內部協作問題"],["外部挑戰時間線與資料來源","Q&A 預想題"]],
+["mel","② 框架＋③ RQ1＋④ RQ2","14:00",["OB 三層框架與研究方法","RQ1 資源與目標 7:00","RQ2 跨部門溝通 4:30"],["RQ1、RQ2 的證據、理論、根因與解法","Wayne 訪談紀錄；Q&A：研究方法、OB 理論"]],
+["yu","④ RQ3＋⑤ 策略＋⑥ 結論","12:00",["RQ3 認同與士氣 4:30","Business idea＋SMART goal 5:30","結論總表＋收尾 2:00"],["統一視覺、合併全組簡報","約訪並主問三位受訪者；Q&A：產品、技術、B2B 模式"]]];
+document.getElementById('team').innerHTML=PP.map(p=>`<div class="card person" style="border-top-color:${PC[p[0]]}"><div class="hd"><span class="av ${W[p[0]][1]}">${W[p[0]][2]}</span><div><h3 style="margin:0">${W[p[0]][0]}</h3><span class="sm mute">${p[1]} · ${p[2]}</span></div></div><span class="ey">ON STAGE</span><ul>${p[3].map(x=>`<li>${x}</li>`).join('')}</ul><span class="ey">DELIVER</span><ul>${p[4].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+
+const CK=[["One company","① 公司介紹","✓ 已選定 Gogolook（Whoscall）"],["Challenges（外部）","① 產業挑戰","製作中"],["Challenges（內部）","③④ RQ1–3","Wayne 證據已對應三層"],["Potential solutions","③④ 每個 RQ 附解法","初步方向已有，待驗證"],["Business ideas","⑤","待 Yuri、Jeff 訪談後提出"],["Intended goal","⑤ SMART","待定"],["訪完再確定問題","② 方法＋③④ 發現","進行中：已依 Wayne 訪談修正 RQ2、RQ3"]];
+document.getElementById('ck').innerHTML=CK.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+
+const TR=[["","ORGANIZATION · 美樂蒂","RQ1 資源與目標","營收指標優先，以互動與留存為目標的創新專案在 Sprint Planning 一再被延後；T1 獨立後成為全公司最快的團隊","目標衝突 · 組織設計 · 組織雙元性","創新團隊保留獨立資源與獨立績效指標"],
+["g","GROUP · 美樂蒂","RQ2 跨部門溝通","T1 的產品要進 App 得排 T2 排程（排到隔年）；賣出去要靠 B2B 業務，業務有自己的優先順序；重大衝突靠 VP 出面","任務相依 · 群際衝突 · 社會認同 · 溝通","共同 KPI、T1 與業務固定對接、跨界協調者"],
+["i","INDIVIDUAL · 筱于","RQ3 認同與士氣","要為別人執行的成果負責：產品做完卻不算成功，團隊約兩三個月消極，升遷評估受影響，成為離職原因之一","組織正義 · 期望理論 · 心理契約 · Lewin","績效只衡量團隊可控成果，讓過程貢獻被看見"]];
+document.getElementById('tree').innerHTML=TR.map(t=>`<div class="col ${t[0]}"><div class="ey">${t[1]}</div><h3>${t[2]}</h3><div class="leaf"><b>FINDING</b>${t[3]}</div><div class="leaf"><b>THEORY</b>${t[4]}</div><div class="leaf"><b>SOLUTION</b>${t[5]}</div></div>`).join('');
+
+const FD=[["部門目標衝突","短期營收指標讓中長期創新專案難取得優先權","t","1"],["共用資源排擠","共用工程與設計人力，增加等待與情境切換","t","1"],["跨部門任務相依","T1 要靠 T2 整合、靠 B2B 團隊銷售","v","2"],["協調仰賴高階主管","重大排序衝突需要 VP 或 C-level 介入","v","2"],["績效與控制權落差","要為別人執行的成果負責，影響公平感與動機","p","3"],["組織調整兩難","要兼顧成熟產品穩定營運與創新的資源需求","y","1"]];
+document.getElementById('fd').innerHTML=FD.map(f=>`<div class="card fd"><span class="ic" style="background:var(--${f[2]}-l);color:var(--${f[2]}-d)">R${f[3]}</span><div><h3>${f[0]}</h3><p class="sm mute" style="margin:0">${f[1]}</p></div></div>`).join('');
+
+/* mindmap svg */
+const MM={pre:[["B2C 與 B2B 搶同一批工程與資料資源，KPI 不一致","目標衝突 · 資源相依 · 組織設計","假設"],["兩邊覺得對方不懂自己","社會認同 · 次文化 · 溝通","假設"],["老員工覺得公司「不像以前」","心理契約 · 變革抗拒（Lewin）","假設"]],
+post:[["營收北極星讓創新一再排後；T1 獨立後效率最高","目標衝突 · 組織設計 ＋ 組織雙元性","證實"],["不只是不懂對方，而是結構上的任務相依","任務相依 · 群際衝突 · 溝通","修正"],["從懷念過去，變成「成果不在自己手上」","組織正義 · 期望理論 · 工作動機","修正"]]};
+const BR=[["組織｜資源與目標","#86C3B6","#E6F3EF","#4C8C7F",150],["群體｜跨部門協作","#B9A8D4","#F3EFF9","#8670A6",500],["個人｜動機與認同","#DEA8B6","#FAEEF1","#AF6A80",850]];
+function wrap(s,n){const o=[];for(let i=0;i<s.length;i+=n)o.push(s.slice(i,i+n));return o}
+function mm(k){const d=MM[k];
+let g='',maxY=0;
+BR.forEach((b,i)=>{g+=`<path d="M500 78 C500 120 ${b[4]} 110 ${b[4]} 150" fill="none" stroke="${b[1]}" stroke-width="2.5" stroke-dasharray="6 5"/>`});
+g+=`<rect x="330" y="28" width="340" height="52" rx="10" fill="#fff" stroke="#4C8C7F" stroke-width="2"/><rect x="330" y="28" width="340" height="14" rx="7" fill="#E6F3EF"/><text x="500" y="64" text-anchor="middle" font-size="19" font-weight="900" fill="#2F3A3F">Gogolook B2C → B2B 轉型</text>`;
+BR.forEach((b,i)=>{const x=b[4],it=d[i];
+g+=`<rect x="${x-155}" y="150" width="310" height="44" rx="9" fill="${b[1]}"/><text x="${x}" y="178" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">${b[0]}</text>`;
+g+=`<path d="M${x} 194v22" stroke="${b[1]}" stroke-width="2"/>`;
+const L=wrap(it[0],19);
+g+=`<rect x="${x-155}" y="216" width="310" height="${50+L.length*22}" rx="9" fill="${b[2]}" stroke="${b[1]}" stroke-width="1.5"/>`;
+g+=`<rect x="${x-143}" y="226" width="${it[2].length*13+16}" height="20" rx="4" fill="${b[3]}"/><text x="${x-135}" y="240" font-size="12" font-weight="700" fill="#fff">${it[2]}</text>`;
+L.forEach((l,j)=>g+=`<text x="${x-143}" y="${266+j*22}" font-size="14.5" fill="#2F3A3F">${l}</text>`);
+const y2=216+50+L.length*22+14;
+g+=`<path d="M${x} ${y2-14}v14" stroke="${b[1]}" stroke-width="2"/>`;
+const T=wrap(it[1],19);
+g+=`<rect x="${x-155}" y="${y2}" width="310" height="${20+T.length*22}" rx="9" fill="#fff" stroke="${b[1]}" stroke-width="1.5" stroke-dasharray="4 3"/>`;
+T.forEach((l,j)=>g+=`<text x="${x}" y="${y2+26+j*22}" text-anchor="middle" font-size="14" font-weight="700" fill="${b[3]}">${l}</text>`);maxY=Math.max(maxY,y2+20+T.length*22);
+});
+g=`<svg viewBox="-12 10 1024 ${maxY+10}" role="img" aria-label="OB 三層心智圖">`+g+`</svg>`;document.getElementById('mm').innerHTML=g;
+document.getElementById('b-pre').setAttribute('aria-pressed',k==='pre');document.getElementById('b-post').setAttribute('aria-pressed',k==='post')}
+document.getElementById('b-pre').addEventListener('click',()=>mm('pre'));document.getElementById('b-post').addEventListener('click',()=>mm('post'));mm('post');
+
+/* storyboard: Y2K 小人物 */
+const INK='#2F3A3F',SKIN='#FBE5D3',HAIR='#4A3B42',T='#86C3B6',L='#B9A8D4',K='#DEA8B6',Y='#E4C88E',G='#DCE7E4';
+function guy(x,y,c,o={}){const m=o.m||'ok',a=o.a||'down',s=o.s||1;
+ const mouth=m==='ok'?`<path d="M${x-5} ${y+4}q5 5 10 0" fill="none" stroke="${INK}" stroke-width="2" stroke-linecap="round"/>`:m==='sad'?`<path d="M${x-5} ${y+7}q5-5 10 0" fill="none" stroke="${INK}" stroke-width="2" stroke-linecap="round"/>`:`<path d="M${x-4} ${y+5}h8" stroke="${INK}" stroke-width="2" stroke-linecap="round"/>`;
+ const arm=a==='up'?`M${x+13} ${y+24}L${x+28} ${y+4}`:a==='fwd'?`M${x+13} ${y+24}L${x+30} ${y+36}`:`M${x+13} ${y+24}L${x+21} ${y+50}`;
+ const ex=o.away?-3:0;
+ return `<g transform="translate(${x} ${y}) scale(${s}) translate(${-x} ${-y})">
+ <path d="${arm} M${x-13} ${y+24}L${x-21} ${y+50}" stroke="${SKIN}" stroke-width="6" stroke-linecap="round"/>
+ <path d="M${x-13} ${y+18}h26l7 40h-40z" fill="${c}" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>
+ <path d="M${x-7} ${y+58}v22M${x+7} ${y+58}v22" stroke="${INK}" stroke-width="3.5"/>
+ <path d="M${x-12} ${y+82}h8M${x+5} ${y+82}h8" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>
+ <circle cx="${x}" cy="${y}" r="15" fill="${SKIN}" stroke="${INK}" stroke-width="2"/>
+ <path d="M${x-15} ${y-1}a15 15 0 0 1 30 0q-8-8-15-3q-7-5-15 3z" fill="${HAIR}"/>
+ <circle cx="${x-5+ex}" cy="${y-1}" r="2.2" fill="${INK}"/><circle cx="${x+5+ex}" cy="${y-1}" r="2.2" fill="${INK}"/>
+ ${o.away?'':mouth}</g>`}
+const star=(x,y,c,r=8)=>`<path d="M${x} ${y-r}l${r*.25} ${r*.75} ${r*.75} ${r*.25}-${r*.75} ${r*.25}-${r*.25} ${r*.75}-${r*.25}-${r*.75}-${r*.75}-${r*.25} ${r*.75}-${r*.25}z" fill="${c}"/>`;
+const bub=(x,y,w,t,c='#fff')=>`<g><rect x="${x}" y="${y}" width="${w}" height="24" rx="6" fill="${c}" stroke="${INK}" stroke-width="1.5"/><text x="${x+w/2}" y="${y+16.5}" text-anchor="middle" font-size="12" font-weight="700" fill="${INK}">${t}</text></g>`;
+const ground=`<rect x="10" y="150" width="200" height="6" rx="3" fill="${G}"/>`;
+const S=[
+`${ground}<path d="M120 130 L145 112 L165 118 L195 70" fill="none" stroke="${T}" stroke-width="4" stroke-linecap="round"/><path d="M186 70h9v9" fill="none" stroke="${T}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="112" y="60" width="92" height="80" rx="6" fill="none" stroke="${INK}" stroke-width="1.5" stroke-dasharray="4 4"/>${guy(65,66,T,{a:'up'})}${star(30,40,K)}${star(196,40,Y,6)}${bub(18,10,104,'第二成長曲線！')}`,
+`${ground}<rect x="118" y="22" width="88" height="124" rx="6" fill="#fff" stroke="${INK}" stroke-width="1.5"/><rect x="118" y="22" width="88" height="20" rx="6" fill="${L}"/><text x="162" y="37" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">Sprint 排序</text>${[0,1,2].map(i=>`<rect x="128" y="${48+i*22}" width="68" height="16" rx="4" fill="${Y}" stroke="${INK}"/><text x="162" y="${60+i*22}" text-anchor="middle" font-size="10" fill="${INK}">$ 營收功能</text>`).join('')}<rect x="128" y="120" width="68" height="16" rx="4" fill="${T}" stroke="${INK}" stroke-dasharray="3 2"/><text x="162" y="132" text-anchor="middle" font-size="10" fill="${INK}">創新題</text>${guy(62,66,T,{m:'sad',a:'fwd'})}${bub(14,18,92,'又被往後排…')}`,
+`${ground}<path d="M14 100h30M8 114h34M18 128h24" stroke="${T}" stroke-width="3" stroke-linecap="round"/>${guy(72,70,L,{s:.85})}${guy(158,70,K,{s:.85})}${guy(115,62,T,{a:'up'})}${star(190,34,Y)}${star(40,34,K,6)}${bub(70,8,92,'全公司最快！',Y)}`,
+`${ground}<rect x="140" y="40" width="62" height="58" rx="6" fill="#fff" stroke="${INK}" stroke-width="1.5"/><rect x="140" y="40" width="62" height="16" rx="6" fill="${L}"/><text x="171" y="52" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">T2 排程</text><text x="171" y="85" text-anchor="middle" font-size="19" fill="${INK}" font-family="Silkscreen,monospace">2027</text><rect x="72" y="92" width="34" height="28" rx="4" fill="${Y}" stroke="${INK}" stroke-width="1.5"/><text x="89" y="110" text-anchor="middle" font-size="10" font-weight="700" fill="${INK}">Lens</text>${guy(52,66,T,{m:'flat',a:'fwd'})}${bub(14,10,110,'可以先整進 App 嗎？')}`,
+`${ground}<rect x="86" y="96" width="30" height="24" rx="4" fill="${Y}" stroke="${INK}" stroke-width="1.5"/><text x="101" y="112" text-anchor="middle" font-size="9" font-weight="700" fill="${INK}">API</text>${guy(54,66,T,{m:'sad',a:'fwd'})}${guy(160,66,K,{away:1})}<text x="180" y="44" font-size="16" font-weight="900" fill="${INK}">…</text>${bub(116,10,92,'先賣別的吧')}<circle cx="34" cy="28" r="14" fill="#fff" stroke="${INK}" stroke-width="1.5"/><path d="M34 20v8l6 4" stroke="${INK}" stroke-width="2" fill="none" stroke-linecap="round"/><text x="52" y="33" font-size="11" font-weight="700" fill="${INK}">2–3 個月</text>`,
+`${ground}<path d="M20 150v-24h34v-24h34v-24h34" fill="none" stroke="${INK}" stroke-width="2"/><text x="104" y="70" font-size="11" font-weight="700" fill="${INK}">升遷</text><path d="M86 86l14 14M100 86l-14 14" stroke="#D2708A" stroke-width="3" stroke-linecap="round"/><rect x="170" y="62" width="34" height="88" rx="3" fill="${L}" stroke="${INK}" stroke-width="1.5"/><circle cx="178" cy="108" r="2.5" fill="${INK}"/><rect x="136" y="104" width="24" height="18" rx="3" fill="${Y}" stroke="${INK}"/>${guy(148,64,T,{m:'flat',away:1,s:.9})}${bub(12,10,112,'戰功在別人手上')}`];
+const F=[["2023/08","加入 Whoscall","任務：打造第二成長曲線","RQ1 ORG",T],["2023–24","共用資源","創新題被營收功能排到後面","RQ1 ORG",T],["2025 年中","T1 成立","獨立人力，速度全公司最快","RQ1 ORG",T],
+["2025/08","整合卡關","進 App 要排 T2，排到隔年","RQ2 GROUP",L],["2026 上半","銷售卡關","成果靠業務，團隊消極 2–3 個月","RQ2 GROUP",L],["2026 年中","升遷未過","戰功要別人達成，最後離職","RQ3 INDIV",K]];
+const fr=(f,k)=>`<div class="fr"><h4><span class="k">0${k+1}</span>${f[0]}<b>${f[1]}</b></h4><svg viewBox="6 4 208 156" role="img" aria-label="${f[1]}：${f[2]}">${S[k]}</svg><div class="cap">${f[2]}<span class="rqt" style="background:${f[4]}">${f[3]}</span></div></div>`;
+document.getElementById('sb').innerHTML=
+`<section class="act a" style="padding:14px"><header><h3>組織調整：創新跑起來</h3><span class="badge" style="background:var(--t-d)">DAY 1 → T1</span></header><div class="frames">${F.slice(0,3).map((f,k)=>fr(f,k)).join('')}</div></section>
+<div class="arrow" aria-hidden="true">&gt;</div>
+<section class="act b" style="padding:14px"><header><h3>協作卡關：成果不在手上</h3><span class="badge" style="background:var(--p-d)">T1 × T2 × B2B</span></header><div class="frames">${F.slice(3).map((f,k)=>fr(f,k+3)).join('')}</div></section>`;
+}
+</script>
+</body>
+</html>
