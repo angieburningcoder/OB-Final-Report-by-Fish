@@ -246,7 +246,7 @@ footer{text-align:center;font:11px var(--px);color:var(--mute);margin-top:40px;l
 </ul></div>
 <div class="card doing"><span class="cnt">2</span><div class="ey" style="color:var(--y-d)">DOING · 進行中</div><ul>
 <li><i></i><span>Jeff（決策者）訪談<small>時間待確定</small></span></li>
-<li><i></i><span>Canva 期末簡報共編<small>37 頁，已補 Yuri 對照頁、權變決策樹頁，刪 SMART 頁；Jeff 訪後再更新</small></span></li>
+<li><i></i><span>Canva 期末簡報共編<small>37 頁，已補 Yuri 對照頁、四情境決策樹頁，刪 SMART 頁；Jeff 訪後再更新</small></span></li>
 </ul></div>
 <div class="card todo"><span class="cnt">1</span><div class="ey" style="color:var(--v-d)">TO DO · 待辦</div><ul>
 <li><i></i><span>RQ 第四版<small>Jeff 訪後再修一輪；補 Yuri 未問到的 KPI 權重、銷售排序</small></span></li>
@@ -427,7 +427,7 @@ footer{text-align:center;font:11px var(--px);color:var(--mute);margin-top:40px;l
 </div>
 
 <div style="margin-top:30px"></div>
-<h3 style="margin-bottom:2px">權變觀點｜不同情境下，創新成果要怎麼落地？（四情境決策樹）</h3>
+<h3 style="margin-bottom:2px">不同情境選不同解法｜創新成果要怎麼落地？（四情境決策樹）</h3>
 <p class="sm mute" style="margin-bottom:14px">簡報 p31。沒有一個萬用解法：先看變現路徑，再看關鍵部門能不能配合，選出對應的組織安排。Gogolook 目前落在 <b>B</b>（業務沒把 T1 排進優先）→ 這就是 Trust Lab Pod 的由來；A、C、D 是其他條件下的替代方案。</p>
 <div class="node root"><span class="ey">START</span><b>T1 的新產品，主要靠哪條路變現？</b></div>
 <div class="stem"></div>
@@ -463,7 +463,7 @@ const RO=[["① 開場、公司介紹、產業挑戰",["may","fox"],"題目與�
 ["② 分析框架、研究方法、受訪者",["mel"],"OB 三層框架 → 訪談方法 → 三位受訪者的選擇理由與對照方式","2:30","3"],
 ["③ RQ1 組織層",["mel"],"訪談發現 → 公司已做的改善 → 根因頁（約 40 秒）：探索與利用用同一把尺＋組織雙元性 → 解法：給資源・換標準・給授權 → 衡量","7:00","6–7"],
 ["④ RQ2 群體層＋RQ3 個人層",["mel","yu"],"RQ2 訪談發現 → 根因頁（約 40 秒）：三方接力、KPI 不同＋任務相依 → 共同目標・提早合作・整合負責人 4:30＋RQ3 成果可控性 → 期望理論、組織正義 → 雙軌績效 4:30","9:00","8–9"],
-["⑤ Business idea＋Intended goal",["yu"],"權變決策樹（四情境，Gogolook 落在 B）→ 三組解法的共同試點 Trust Lab Pod → 90 天試點 DAY0–DAY90 → Intended goal：2027/04 前首個試點產品完成 3 家企業串接","5:20","5"],
+["⑤ Business idea＋Intended goal",["yu"],"四情境決策樹（Gogolook 落在 B）→ 三組解法的共同試點 Trust Lab Pod → 90 天試點 DAY0–DAY90 → Intended goal：2027/04 前首個試點產品完成 3 家企業串接","5:20","5"],
 ["⑥ 結論總表＋收尾",["yu"],"結論總表：發現、根因、解法、預期成果 → 核心答案：讓要為成果負責的人也能掌控成果","2:00","2"]];
 document.getElementById('ro').innerHTML=RO.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1].map(tag).join(' ')}</td><td>${r[2]}</td><td class="n">${r[3]}</td><td class="n">${r[4]}</td></tr>`).join('');
 
@@ -471,7 +471,7 @@ const PC={may:'var(--p)',fox:'var(--y)',mel:'var(--v)',yu:'var(--t)'};
 const PP=[["may","① 開場＋公司介紹","與狐狸共用 3:30／4 頁",["題目、組員、議程","Gogolook 簡介、產品線、2025 營運成果","B2C 走向 B2B 的轉型背景"],["營收結構、成長數據與資料來源","官網、Logo 素材、參考文獻格式"]],
 ["fox","① 產業挑戰＋轉型動機","與 May 共用 3:30",["手機系統、電信業者、政府推出免費防詐服務的時間線","外部競爭壓力 → 為何走向 TrustTech 與 B2B","銜接內部協作問題"],["外部挑戰時間線與資料來源","Q&A 預想題"]],
 ["mel","② 框架＋③ RQ1＋④ RQ2","14:00",["OB 三層框架與研究方法","RQ1 資源與目標 7:00（含根因頁）","RQ2 跨部門協作 4:30（含根因頁）"],["RQ1、RQ2 的證據、理論、根因與解法","Wayne 訪談紀錄；Q&A：研究方法、OB 理論"]],
-["yu","④ RQ3＋⑤ 策略＋⑥ 結論","11:50",["RQ3 動機與留任 4:30","權變決策樹＋Business idea（Trust Lab Pod）＋Intended goal 5:20","結論總表＋收尾 2:00"],["統一視覺、合併全組簡報","約訪並主問三位受訪者；Q&A：產品、技術、B2B 模式"]]];
+["yu","④ RQ3＋⑤ 策略＋⑥ 結論","11:50",["RQ3 動機與留任 4:30","四情境決策樹＋Business idea（Trust Lab Pod）＋Intended goal 5:20","結論總表＋收尾 2:00"],["統一視覺、合併全組簡報","約訪並主問三位受訪者；Q&A：產品、技術、B2B 模式"]]];
 document.getElementById('team').innerHTML=PP.map(p=>`<div class="card person" style="border-top-color:${PC[p[0]]}"><div class="hd"><span class="av ${W[p[0]][1]}">${W[p[0]][2]}</span><div><h3 style="margin:0">${W[p[0]][0]}</h3><span class="sm mute">${p[1]} · ${p[2]}</span></div></div><span class="ey">ON STAGE</span><ul>${p[3].map(x=>`<li>${x}</li>`).join('')}</ul><span class="ey">DELIVER</span><ul>${p[4].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
 
 const TR=[["","ORGANIZATION · 美樂蒂","RQ1 組織層｜想做卻拿不到資源","組織設計與績效目標如何影響創新專案的推動？","營收指標優先，以互動與留存為目標的創新專案在 Sprint Planning 一再被延後；T1 獨立後成為全公司最快的團隊","探索期新產品被放在營收的同一把尺下：探索與利用用同一套排序與評估標準；T1 獨立後人力分開了，評估標準還沒分開","組織雙元性 Ambidexterity：March (1991)；O'Reilly &amp; Tushman (2004)","① 給資源（結構分開：保留專屬人力、固定實驗預算、借調先評估）② 換標準（評估分開：新產品四階段評估）③ 給授權（高層管方向、團隊管執行；③ 為配套設計，待 Jeff 驗證）","延後專案比例、構想到完成驗證天數、核准決策時間；試行 3 個月"],
